@@ -1,0 +1,21 @@
+# Bog'liqliklar
+node_modules/
+
+# Build natijalari
+dist/
+build/
+
+# Muhit o'zgaruvchilari (maxfiy!)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Loglar va tizim fayllari
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

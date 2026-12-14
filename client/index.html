@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Xarajatlar hisoblagichi — daromad va xarajatlaringizni oson kuzating, grafiklar orqali tahlil qiling." />
+    <meta name="theme-color" content="#F6FAF9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1215" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Xarajatlar hisoblagichi</title>
+    <script>
+      // Sahifa chizilishidan oldin mavzuni qo'llash — "oq chaqnash" bo'lmasligi uchun
+      (function () {
+        try {
+          var saved = localStorage.getItem('xh-theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>Ilovadan foydalanish uchun brauzeringizda JavaScript yoqilgan boʻlishi kerak.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
