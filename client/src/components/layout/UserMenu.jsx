@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, LogOut } from 'lucide-react';
+import { ChevronDown, LogOut, ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { popIn } from '../../lib/motion';
@@ -75,6 +76,17 @@ export default function UserMenu() {
               <p className="truncate text-sm font-semibold">{user?.name}</p>
               <p className="truncate text-xs text-muted">{user?.email}</p>
             </div>
+            {user?.isAdmin && (
+              <Link
+                to="/admin"
+                role="menuitem"
+                onClick={() => setOpen(false)}
+                className="group mt-2 flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-sm font-medium transition-all duration-300 hover:bg-fg/[0.06]"
+              >
+                <ShieldCheck className="h-4 w-4 text-brand-2 transition-transform duration-300 group-hover:-rotate-6" aria-hidden="true" />
+                Admin panel
+              </Link>
+            )}
             <button
               type="button"
               role="menuitem"

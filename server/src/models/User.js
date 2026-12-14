@@ -26,6 +26,8 @@ const userSchema = new mongoose.Schema(
       minlength: [6, 'Parol kamida 6 ta belgidan iborat boʻlsin'],
       select: false,
     },
+    // Oxirgi faollik vaqti (admin panel uchun)
+    lastSeenAt: { type: Date, default: Date.now },
   },
   {
     timestamps: true,

@@ -70,3 +70,17 @@ export function formatDayHeading(iso) {
   if (day === yesterday) return 'Kecha';
   return formatDate(day);
 }
+
+/** ISO vaqt → "hozirgina", "5 daqiqa oldin", "3 soat oldin", "2 kun oldin" yoki sana */
+export function formatRelative(iso) {
+  if (!iso) return '—';
+  const diff = Math.max(0, Date.now() - new Date(iso).getTime());
+  const minutes = Math.floor(diff / 60_000);
+  if (minutes < 1) return 'hozirgina';
+  if (minutes < 60) return `${minutes} daqiqa oldin`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} soat oldin`;
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${days} kun oldin`;
+  return formatDate(toISODate(new Date(iso)));
+}

@@ -49,6 +49,8 @@ Full-stack MERN ilova: JWT autentifikatsiya, REST API, interaktiv dashboard, tun
 - 🔎 **Filtrlar** — oy, tur va kategoriya bo'yicha (URL'da saqlanadi, havolani ulashish mumkin)
 - 💵 **So'm formati** — `1 250 000 so'm`
 - 🌗 **Tungi / kunduzgi rejim** — tizim sozlamasiga qarab avtomatik, tanlov saqlanadi
+- 🛡 **Admin panel** — foydalanuvchilar soni, faollik, ro'yxatdan o'tishlar grafigi va qidiruv. Summalar ko'rsatilmaydi: admin faqat faollikni ko'radi
+- 📈 **Tashriflar statistikasi** — Vercel Web Analytics
 
 ### Foydalanuvchi tajribasi
 - 🚀 Birinchi kirishda logo animatsiyali **yuklanish ekrani**
@@ -148,6 +150,7 @@ cp server/.env.example server/.env
 | `PORT` | Server porti | `5000` |
 | `JWT_EXPIRES_IN` | *(ixtiyoriy)* Token muddati | `7d` |
 | `CLIENT_URL` | *(ixtiyoriy)* Frontend manzili, CORS uchun | `http://localhost:5173` |
+| `ADMIN_EMAILS` | *(ixtiyoriy)* Admin panelga kira oladigan emaillar, vergul bilan | `you@example.com` |
 
 ### 3. Ishga tushirish
 
@@ -185,7 +188,11 @@ Barcha `/api/transactions` so'rovlari `Authorization: Bearer <token>` sarlavhasi
 | `PUT` | `/api/transactions/:id` | Yozuvni yangilash 🔒 |
 | `DELETE` | `/api/transactions/:id` | Yozuvni o'chirish 🔒 |
 | `GET` | `/api/transactions/stats` | Dashboard statistikasi 🔒 · query: `month=YYYY-MM` |
+| `GET` | `/api/admin/overview` | Umumiy ko'rsatkichlar 🛡 |
+| `GET` | `/api/admin/users` | Foydalanuvchilar ro'yxati 🛡 · query: `search`, `page` |
 | `GET` | `/api/health` | Server holati |
+
+🛡 — faqat `ADMIN_EMAILS` ro'yxatidagi foydalanuvchilar uchun; boshqalarga `404` qaytadi.
 
 <details>
 <summary><b>So'rov va javob namunalari</b></summary>
@@ -258,7 +265,7 @@ Shriftlar: **Space Grotesk** (sarlavhalar), **Inter** (matn). Ikkalasi ham varia
 | Backend | Render (Free Web Service) | Root: `server`, Build: `npm install`, Start: `npm start` |
 | Frontend | Vercel (Hobby) | Root: `client`, Framework: Vite, env: `VITE_API_URL` |
 
-Backend uchun Render'da `MONGO_URI`, `JWT_SECRET`, `NODE_ENV=production` va `CLIENT_URL=https://<sizning-loyihangiz>.vercel.app` o'rnating.
+Backend uchun Render'da `MONGO_URI`, `JWT_SECRET`, `NODE_ENV=production` va `CLIENT_URL=https://<sizning-loyihangiz>.vercel.app` o'rnating. Admin panel kerak bo'lsa, `ADMIN_EMAILS` ga o'z emailingizni yozing.
 
 > ℹ️ Render'ning bepul tarifida server 15 daqiqa faolsizlikdan so'ng "uxlaydi". Birinchi so'rov ~50 soniya olishi mumkin.
 

@@ -20,4 +20,9 @@ export const env = Object.freeze({
     .split(',')
     .map((url) => url.trim().replace(/\/$/, ''))
     .filter(Boolean),
+  // Admin panelga kira oladigan emaillar (vergul bilan ajratiladi)
+  adminEmails: (process.env.ADMIN_EMAILS || '')
+    .split(',')
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean),
 });

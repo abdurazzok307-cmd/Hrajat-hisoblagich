@@ -1,8 +1,9 @@
 import { User } from '../models/User.js';
 import { ApiError } from '../utils/ApiError.js';
+import { serializeUser } from '../utils/serializeUser.js';
 import { signToken } from '../utils/token.js';
 
-const authResponse = (user) => ({ token: signToken(user._id), user });
+const authResponse = (user) => ({ token: signToken(user._id), user: serializeUser(user) });
 
 /** POST /api/auth/register */
 export async function register(req, res) {
@@ -26,10 +27,12 @@ export async function login(req, res) {
     throw new ApiError(401, 'Email yoki parol notoʻgʻri');
   }
 
+  user.lastSeenAt = new Date();
+  await user.save();
   res.json(authResponse(user));
 }
 
 /** GET /api/auth/me */
 export function me(req, res) {
-  res.json({ user: req.user });
+  res.json({ user: serializeUser(req.user) });
 }

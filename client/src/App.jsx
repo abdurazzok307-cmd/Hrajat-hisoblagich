@@ -4,7 +4,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import AppLayout from './components/layout/AppLayout';
 import Background from './components/layout/Background';
 import PageLoader from './components/layout/PageLoader';
-import { GuestRoute, ProtectedRoute } from './components/layout/RouteGuards';
+import { AdminRoute, GuestRoute, ProtectedRoute } from './components/layout/RouteGuards';
 import SplashScreen from './components/layout/SplashScreen';
 import { useAuth } from './context/AuthContext';
 import { pageTransition } from './lib/motion';
@@ -14,6 +14,7 @@ const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Transactions = lazy(() => import('./pages/Transactions'));
 const Login = lazy(() => import('./pages/Login'));
 const Register = lazy(() => import('./pages/Register'));
+const Admin = lazy(() => import('./pages/Admin'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 const SPLASH_KEY = 'xh-splash-seen';
@@ -63,6 +64,9 @@ export default function App() {
                   <Route element={<AppLayout />}>
                     <Route index element={<Dashboard />} />
                     <Route path="transactions" element={<Transactions />} />
+                    <Route element={<AdminRoute />}>
+                      <Route path="admin" element={<Admin />} />
+                    </Route>
                   </Route>
                 </Route>
                 <Route path="*" element={<NotFound />} />

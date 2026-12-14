@@ -10,6 +10,13 @@ export function ProtectedRoute() {
   return <Outlet />;
 }
 
+/** Faqat adminlar uchun; boshqalar bosh sahifaga qaytariladi */
+export function AdminRoute() {
+  const { user } = useAuth();
+  if (!user?.isAdmin) return <Navigate to="/" replace />;
+  return <Outlet />;
+}
+
 /** Login/Register — kirgan foydalanuvchini bosh sahifaga yo'naltiradi */
 export function GuestRoute() {
   const { status } = useAuth();
